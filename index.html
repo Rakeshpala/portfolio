@@ -1,617 +1,303 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Rakesh website</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- boxicon css link -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <!-- Link Swiper's CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakesh Kumar Pala | Java Backend Developer</title>
+<meta name="description" content="Java backend developer building Spring Boot microservices, payment integrations and high-volume APIs for fintech, government and e-commerce platforms.">
+<meta property="og:title" content="Rakesh Kumar Pala | Java Backend Developer">
+<meta property="og:description" content="Spring Boot, microservices, payments and fintech. Built backend services for Indian Oil's Indane WhatsApp bot (~12 crore requests a month).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0d1424; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+    --text:#e8ecf5; --muted:#8e9ab3; --a:#6ee7ff; --b:#a78bfa; --c:#34d399;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  /* animated background */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.35;animation:float 18s ease-in-out infinite}
+  .b1{width:520px;height:520px;background:#3b82f6;top:-120px;left:-120px}
+  .b2{width:480px;height:480px;background:#8b5cf6;top:30%;right:-140px;animation-delay:-6s}
+  .b3{width:420px;height:420px;background:#10b981;bottom:-120px;left:25%;animation-delay:-12s;opacity:.22}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-50px) scale(1.12)}}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);opacity:.5}
+
+  /* nav */
+  nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:999px;background:rgba(13,20,36,.7);backdrop-filter:blur(14px);border:1px solid var(--line)}
+  nav a{padding:7px 14px;border-radius:999px;font-size:14px;color:var(--muted);transition:.2s}
+  nav a:hover,nav a.active{color:#fff;background:rgba(255,255,255,.08)}
+  nav .cta{background:linear-gradient(135deg,var(--a),var(--b));color:#07101f;font-weight:600}
+  nav .cta:hover{color:#07101f;filter:brightness(1.1)}
+
+  section{max-width:1100px;margin:0 auto;padding:110px 24px 30px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;color:var(--a);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;margin-bottom:34px}
+  .grad{background:linear-gradient(120deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* hero */
+  #home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+  .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--muted);width:max-content;margin-bottom:22px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  h1{font-size:clamp(40px,8vw,84px);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+  .role{margin-top:18px;font-size:clamp(18px,2.6vw,26px);color:var(--muted);min-height:1.5em}
+  .role b{color:var(--text);font-weight:600}
+  .caret{display:inline-block;width:2px;height:1em;background:var(--a);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lead{max-width:640px;margin-top:22px;color:var(--muted);font-size:17px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{padding:13px 24px;border-radius:12px;font-weight:600;font-size:15px;transition:.25s;border:1px solid var(--line);background:var(--card)}
+  .btn:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+  .btn.primary{background:linear-gradient(135deg,var(--a),var(--b));color:#07101f;border:none;box-shadow:0 10px 30px -10px rgba(110,231,255,.5)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:56px}
+  .stat{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .stat .l{font-size:13px;color:var(--muted)}
+
+  /* cards */
+  .card{padding:26px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-6px);border-color:rgba(110,231,255,.4);box-shadow:0 24px 50px -24px rgba(110,231,255,.35)}
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+  .card h3{font-size:20px;margin-bottom:4px}
+  .card .sub{font-size:13px;color:var(--a);margin-bottom:12px}
+  .card p{color:var(--muted);font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:#cdd6ea;border:1px solid var(--line)}
+  .card.feature{grid-column:1/-1;background:linear-gradient(135deg,rgba(110,231,255,.08),rgba(167,139,250,.08));}
+  .card.feature ul{margin:14px 0 0 18px;color:var(--muted);font-size:15px}
+  .card.feature li{margin-bottom:6px}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:28px;border-left:2px solid var(--line)}
+  .item{position:relative;margin-bottom:34px}
+  .item::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--a)}
+  .item .when{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--c)}
+  .item h3{font-size:20px;margin:4px 0}
+  .item .co{color:var(--muted);margin-bottom:8px}
+  .item ul{margin-left:18px;color:var(--muted);font-size:15px}
+  .item li{margin-bottom:5px}
+
+  /* skills */
+  .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .skillgrid h3{font-size:15px;color:var(--a);margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-weight:500}
+
+  /* code snippet */
+  .code{background:#0a0f1c;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:13px}
+  .code .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .code .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+  .code .bar i:nth-child(2){background:#febc2e}.code .bar i:nth-child(3){background:#28c840}
+  .code .bar span{margin-left:10px;color:var(--muted);font-size:12px}
+  .code pre{padding:18px;overflow-x:auto;color:#cdd6ea;line-height:1.7}
+  .k{color:#c4a7ff}.s{color:#7ee787}.cm{color:#6b7794}.f{color:#6ee7ff}
+
+  /* contact */
+  .contact{text-align:center;padding:50px 24px;border-radius:28px;background:linear-gradient(135deg,rgba(110,231,255,.1),rgba(167,139,250,.12));border:1px solid var(--line)}
+  .contact h2{margin-bottom:12px}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+  .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:50px 24px 40px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (max-width:640px){nav a:not(.cta){display:none}nav{padding:6px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-    <div class="overlay"></div>
-    <header>
-<!-- step 1 -->
-        <a href="#" class="logo"><span>R</span>AKESH</a>
-
-<!-- step 2 --> 
-        <ul class="navlist">
-            <li><a href="#home" class="active">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <!-- <li><a href="#blog">Blog</a></li> -->
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-<!-- step 3 -->
-        <div class="right-header">
-            <a href="#" class="btn">Let's chat <i class='bx bx-message-dots' ></i></a>
-            <div class="menu-icon">
-                <div class="bar"></div>
-            </div>
-        </div>
-
-
-    </header>
-
-    <section class="home" id="home">
-        <div class="hero-info">
-            <h3>Welcome To my portfolio</h3>
-            <h1>Hi I'm Rakesh Kumar</h1>
-
-            <div class="text-animate">
-                <h2>FullStack Developer</h2>
-            </div>
-
-            <p>Software Engineer at Cholamandalam Investment And Finance Company Limited.
-            </p>
-
-            <div class="btn-box">
-                <a href="mailto:rakeshkumarpalo7575@gmail.com" class="btn">Hire Me Now ! <i class='bx bx-right-arrow-alt' ></i></a>
-                <a href="img/Rakesh_Software_Engineer_Backend_Developer.pdf" target="_blank" class="btn d-CV">Download CV <i class='bx bx-download'></i></a>
-            </div>
-
-            <div class="social-media">
-                <div class="bg-icon">
-                    <a href="https://www.instagram.com/pala_babu_/" target="_blank"><i class='bx bxl-instagram'></i></a>
-                    <span></span>
-                </div>
-
-                <div class="bg-icon">
-                    <a href="https://github.com/Rakeshpala" target="_blank"><i class='bx bxl-github'></i></a>
-                    <span></span>
-                </div>
-
-                <div class="bg-icon">
-                    <a href="https://x.com/rakeshk42058453" target="_blank"><i class='bx bxl-twitter'></i></a>
-                    <span></span>
-                </div>
-
-                <div class="bg-icon">
-                    <a href="https://www.facebook.com/rakeshkumar.palo" target="_blank"><i class='bx bxl-facebook'></i></a>
-                    <span></span>
-                </div>
-            </div>
-        </div>
-        <div class="img-hero">
-            <img src="img/rakesh2.png" alt="">
-            <div class="rotate-text">
-                <div class="text">
-                    <p> I'm Frontend Developer And also I'm FullStack Developer</p>
-                </div>
-                <span><i></i></span>
-            </div>
-        </div>
-    </section>
-
-
-     <!-- About section HTML code  -->
-
-    <section class="about" id="about">
-        <div class="about-img">
-            <img src="img/hero5.jpg" alt="" class="aboutHero">
-            <div class="showcase-ring">
-                <img src="shapes/ring.png" class="ring">
-                <img src="shapes/circle.png" class="circle">
-            </div>
-        </div>
-
-       
-        <div class="about-content">
-            <h2 class="heading">About Me</h2>
-            <h3>Backend Developer</h3>
-            <p> As a backend developer, I design, develop, and maintain scalable APIs, manage databases, and ensure secure server-side architecture. I optimize performance, handle security measures, and collaborate with frontend teams for seamless integration. Additionally, I focus on testing, debugging, monitoring, and continuously improving backend systems using version control and deployment tools. </p>
-            <div class="about-btn">
-                <button class="active">Main Skills</button>
-                <button>Awards</button>
-                <button>Education</button>
-            </div>
-            <div class="content-btn">
-                <div class="content">
-                    <div class="text-box">
-                    <p>User Experience Design - UI / UX</p>
-                    <span>Delight the user and make it work.</span>
-                </div>
-                <div class="text-box">
-                    <p>Web & User Interface Design - Development</p>
-                    <span>Website , Web Experience , ...</span>
-                </div>
-                <div class="text-box">
-                    <p>Interaction Desing - Animation</p>
-                    <span>I Like to move it.</span>
-                </div>
-                </div>
-
-                <div class="content">
-                    <div class="text-box">
-                    <p>Web Design Award</p>
-                    <span>Award for creativity and user experience.</span>
-                </div>
-                <div class="text-box">
-                    <p>Code and Development Award</p>
-                    <span>Exceptional coding skills and develoment techniques</span>
-                </div>
-                <div class="text-box">
-                    <p>Hackathons and coding Competiotions</p>
-                    <span>Participating in hackathons and coding.</span>
-                </div>
-                </div>
-
-
-                <div class="content">
-                    <div class="text-box">
-                    <p>Offline Courses and Bootcamps</p>
-                    <span>Delight the user and make it work.</span>
-                </div>
-                <div class="text-box">
-                    <p>Internships and Work Experience</p>
-                    <span>Website , Web Experience , ...</span>
-                </div>
-                <div class="text-box">
-                    <p>Bachelor's Degree in Computer Science</p>
-                    <span>I Like to move it move it</span>
-                </div>
-                </div>
-            </div>
-            <div class="cvContent">
-                <a href="img/resume.pdf" target="_blank" class="btn d-CV">Download CV <i class='bx bx-download'></i></a>
-            </div>
-        </div>
-    </section>
-
-
-     <!-- MY SERVICES section HTML code  -->
-
-    <section class="services" id="services">
-        <div class="main-text">
-            <h2 class="heading">My Services</h2>
-            <span>what i will do for you</span>
-        </div>
-
-        <div class="allServices">
-            <div class="servicesItem">
-                <div class="icon-services">
-                    <i class='bx bx-layer' ></i>
-                    <span></span>
-                </div>
-                <h3>App Development</h3>
-                <p>I can provide users with secure, efficient APIs for smooth app functionality, along with robust database management for seamless data handling. Additionally, I ensure app performance optimization, user authentication, and integration with third-party services.</p>
-                <a href="#" class="readMore">Read More</a>
-            </div>
-
-            <div class="servicesItem">
-                <div class="icon-services">
-                    <i class='bx bx-code-alt' ></i>
-                    <span></span>
-                </div>
-                <h3>Web Development</h3>
-                <p>I can offer users responsive, dynamic websites with smooth navigation and secure backend integration. Additionally, I ensure fast load times, data security, and seamless integration with APIs and databases for enhanced user experience.</p>
-                <a href="#" class="readMore">Read More</a>
-            </div>
-
-            <div class="servicesItem">
-                <div class="icon-services">
-                    <i class='bx bx-desktop' ></i>
-                    <span></span>
-                </div>
-                <h3>UI / UX Design</h3>
-                <p>I provide users with intuitive, user-friendly interfaces that prioritize seamless navigation and an engaging visual experience. Additionally, I focus on responsive design, accessibility, and optimizing usability to enhance user satisfaction and interaction.</p>
-                <a href="#" class="readMore">Read More</a>
-            </div>
-
-            <div class="servicesItem">
-                <div class="icon-services">
-                    <i class='bx bxs-party' ></i>
-                    <span></span>
-                </div>
-                <h3>Digital Marketing</h3>
-                <p>I deliver targeted digital marketing strategies to increase brand visibility and drive user engagement. Additionally, I focus on SEO, content optimization, and data-driven campaigns to maximize reach and conversions across various online platforms.</p>
-                <a href="#" class="readMore">Read More</a>
-            </div>
-        </div>
-
-        <div class="proposal">
-            <div class="text-box">
-                <span>Get It Touch</span>
-                <h3>Have a Project On Your Mind</h3>
-                <a href="#contact" class="btn">Contact Me</a>
-            </div>
-            <img src="img/support.png" class="first">
-        </div>
-
-        <div class="showcase">
-            <img src="shapes/ring.png" class="ring">
-            <img src="shapes/circle.png" class="circle">
-            <img src="shapes/circle.png" class="circle2">
-            <img src="shapes/circle.png" class="circle3">
-            <img src="shapes/half-ring.png" class="half-ring">
-        </div>
-    </section>
-
-    <section class="portfolio" id="portfolio">
-        <div class="main-text">
-            <h2 class="heading">My Services</h2>
-            <span>what i will do for you</span>
-        </div>
-        <div class="fillter-buttons">
-            <button class="button mixitup-control-active" data-filter="all">All Work</button>
-            <button class="button" data-filter=".web">Web Development</button>
-            <button class="button" data-filter=".uiux">UI/UX Design</button>
-            <button class="button" data-filter=".branding">Branding Design</button>
-        </div>
-
-        <div class="portfolio-gallery">
-            <div class="portfolio-box mix uiux">
-                <div class="portfolio-content">
-                    <h3>UI/UX Design</h3>
-                    <p>I provide users with intuitive, user-friendly interfaces that prioritize seamless navigation and an engaging visual experience. Additionally, I focus on responsive design, accessibility, and optimizing usability to enhance user satisfaction and interaction.</p>
-                    <a href="#" class="readMore">Explore More</a>
-                </div>
-                <div class="portfolio-img">
-                    <img src="img/portfolio/1.jpg" alt="">
-                </div>
-            </div>
-
-            <div class="portfolio-box mix web">
-                <div class="portfolio-content">
-                    <h3>Web Design</h3>
-                    <p>I provide users with intuitive, user-friendly interfaces that prioritize seamless navigation and an engaging visual experience. Additionally, I focus on responsive design, accessibility, and optimizing usability to enhance user satisfaction and interaction.</p>
-                    <a href="#" class="readMore">Explore More</a>
-                </div>
-                <div class="portfolio-img">
-                    <img src="img/portfolio/2.jpg" alt="">
-                </div>
-            </div>
-
-            <div class="portfolio-box mix web">
-                <div class="portfolio-content">
-                    <h3>Web Development</h3>
-                    <p>I can offer users responsive, dynamic websites with smooth navigation and secure backend integration. Additionally, I ensure fast load times, data security, and seamless integration with APIs and databases for enhanced user experience.</p>
-                    <a href="#" class="readMore">Explore More</a>
-                </div>
-                <div class="portfolio-img">
-                    <img src="img/portfolio/3.jpg" alt="">
-                </div>
-            </div>
-
-
-            <div class="portfolio-box mix web">
-                <div class="portfolio-content">
-                    <h3>App Development</h3>
-                    <p>I can provide users with secure, efficient APIs for smooth app functionality, along with robust database management for seamless data handling. Additionally, I ensure app performance optimization, user authentication, and integration with third-party services.</p>
-                    <a href="#" class="readMore">Explore More</a>
-                </div>
-                <div class="portfolio-img">
-                    <img src="img/portfolio/4.jpg" alt="">
-                </div>
-            </div>
-
-            <div class="portfolio-box mix uiux">
-                <div class="portfolio-content">
-                    <h3>Digital Marketing</h3>
-                    <p>I deliver targeted digital marketing strategies to increase brand visibility and drive user engagement. Additionally, I focus on SEO, content optimization, and data-driven campaigns to maximize reach and conversions across various online platforms.</p>
-                    <a href="#" class="readMore">Explore More</a>
-                </div>
-                <div class="portfolio-img">
-                    <img src="img/portfolio/5.jpg" alt="">
-                </div>
-            </div>
-
-            <!-- <div class="portfolio-box mix branding">
-                <div class="portfolio-content">
-                    <h3>Web Development</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores, soluta.</p>
-                    <a href="#" class="readMore">Explore More</a>
-                </div>
-                <div class="portfolio-img">
-                    <img src="img/portfolio/6.jpg" alt="">
-                </div>
-            </div>
-        </div> -->
-
-    </section>
-
-    <!-- <section class="blog" id="blog">
-        <div class="main-text">
-            <h2 class="heading">Blog</h2>
-            <span>Latest News & Post</span>
-        </div>
-
-        <div class="blog-box swiper mySwiper">
-            <div class="cards swiper-wrapper">
-                <div class="card swiper-slide">
-                    <div class="card-top">
-                        <img src="img/blog/1.jpg" alt="">
-                    </div>
-                    <div class="card-info">
-                        <h2>Mobile App Landing Page</h2>
-                        <span class="date">Sunday, Jan 14, 2023</span>
-                        <p class="excerpt">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, illo.
-                        </p>
-                        <a href="#" class="readMore">Explore More</a>
-                    </div>
-                </div>
-
-                <div class="card swiper-slide">
-                    <div class="card-top">
-                        <img src="img/blog/2.jpg" alt="">
-                    </div>
-                    <div class="card-info">
-                        <h2>Mobile App Landing Page</h2>
-                        <span class="date">Sunday, Jan 14, 2023</span>
-                        <p class="excerpt">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, illo.
-                        </p>
-                        <a href="#" class="readMore">Explore More</a>
-                    </div>
-                </div>
-
-                <div class="card swiper-slide">
-                    <div class="card-top">
-                        <img src="img/blog/3.jpg" alt="">
-                    </div>
-                    <div class="card-info">
-                        <h2>Mobile App Landing Page</h2>
-                        <span class="date">Sunday, Jan 14, 2023</span>
-                        <p class="excerpt">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, illo.
-                        </p>
-                        <a href="#" class="readMore">Explore More</a>
-                    </div>
-                </div>
-
-                <div class="card swiper-slide">
-                    <div class="card-top">
-                        <img src="img/blog/4.jpg" alt="">
-                    </div>
-                    <div class="card-info">
-                        <h2>Mobile App Landing Page</h2>
-                        <span class="date">Sunday, Jan 14, 2023</span>
-                        <p class="excerpt">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, illo.
-                        </p>
-                        <a href="#" class="readMore">Explore More</a>
-                    </div>
-                </div>
-
-                <div class="card swiper-slide">
-                    <div class="card-top">
-                        <img src="img/blog/5.jpg" alt="">
-                    </div>
-                    <div class="card-info">
-                        <h2>Mobile App Landing Page</h2>
-                        <span class="date">Sunday, Jan 14, 2023</span>
-                        <p class="excerpt">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, illo.
-                        </p>
-                        <a href="#" class="readMore">Explore More</a>
-                    </div>
-                </div>
-
-                <div class="card swiper-slide">
-                    <div class="card-top">
-                        <img src="img/blog/6.jpg" alt="">
-                    </div>
-                    <div class="card-info">
-                        <h2>Mobile App Landing Page</h2>
-                        <span class="date">Sunday, Jan 14, 2023</span>
-                        <p class="excerpt">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, illo.
-                        </p>
-                        <a href="#" class="readMore">Explore More</a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="swiper-pagination"></div>
-
-        <div class="showcase">
-            <img src="shapes/ring.png" class="ring">
-            <img src="shapes/second-circle.png" class="second-circle">
-            <img src="shapes/circle.png" class="circle">
-            <img src="shapes/half-ring.png" class="half-ring">
-        </div>
-
-    </section> -->
-
-    <section class="down-box" id="contact">
-        <div class="contactSkills">
-            <div class="contact-info">
-                <div class="main-text">
-                    <h2 class="heading">Contact Me</h2>
-                    <span>get in touch with me</span>
-                </div>
-                <form action="#">
-                    <div class="input-box">
-                        <input type="text" placeholder="First Name">
-                        <input type="text" placeholder="Last Name">
-                    </div>
-                    <input type="email" placeholder="Email">
-                    <input type="text" placeholder="Subject">
-                    <textarea name="#" id="" cols="30" rows="10">
-                    </textarea>
-                    <div class="formBtn">
-                        <button type="submit" class="btn">Send Message</button>
-                    </div>
-                </form>
-            </div>
-            <div class="skills">
-                <div class="container">
-                    <div class="skillBox">
-                        <div class="main-text">
-                            <h2 class="heading">My Skills</h2>
-                            <span>Let Me Help you</span>
-                        </div>
-                        <div class="skill-wrap">
-                            <div class="skill">
-                                <div class="outer-circle">
-                                    <div class="inner-circle">
-                                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180px" height="180px">
-                                            <defs>
-                                                <linearGradient id="GradientColor">
-                                                <stop offset="0%" stop-color="#e91e63" />
-                                                <stop offset="100%" stop-color="#673ab7" />
-                                                </linearGradient>
-                                            </defs>
-                                                <circle cx="85" cy="85" r="75" stroke-linecap="round" />
-                                       </svg>
-                                       <h2 class="counter">
-                                        <span data-target="89">0</span>%
-                                       </h2>
-                                    </div>
-                                </div>
-                                <div class="sk-title">
-                                    HTML
-                                </div>
-                            </div>
-
-                            <div class="skill">
-                                <div class="outer-circle">
-                                    <div class="inner-circle">
-                                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180px" height="180px">
-                                            <defs>
-                                                <linearGradient id="GradientColor">
-                                                <stop offset="0%" stop-color="#e91e63" />
-                                                <stop offset="100%" stop-color="#673ab7" />
-                                                </linearGradient>
-                                            </defs>
-                                                <circle cx="85" cy="85" r="75" stroke-linecap="round" />
-                                       </svg>
-                                       <h2 class="counter">
-                                        <span data-target="47">0</span>%
-                                       </h2>
-                                    </div>
-                                </div>
-                                <div class="sk-title">
-                                    CSS
-                                </div>
-                            </div>
-
-
-                            <div class="skill">
-                                <div class="outer-circle">
-                                    <div class="inner-circle">
-                                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180px" height="180px">
-                                            <defs>
-                                                <linearGradient id="GradientColor">
-                                                <stop offset="0%" stop-color="#e91e63" />
-                                                <stop offset="100%" stop-color="#673ab7" />
-                                                </linearGradient>
-                                            </defs>
-                                                <circle cx="85" cy="85" r="75" stroke-linecap="round" />
-                                       </svg>
-                                       <h2 class="counter">
-                                        <span data-target="56">0</span>%
-                                       </h2>
-                                    </div>
-                                </div>
-                                <div class="sk-title">
-                                    JavaScript
-                                </div>
-                            </div>
-
-
-                            <div class="skill">
-                                <div class="outer-circle">
-                                    <div class="inner-circle">
-                                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180px" height="180px">
-                                            <defs>
-                                                <linearGradient id="GradientColor">
-                                                <stop offset="0%" stop-color="#e91e63" />
-                                                <stop offset="100%" stop-color="#673ab7" />
-                                                </linearGradient>
-                                            </defs>
-                                                <circle cx="85" cy="85" r="75" stroke-linecap="round" />
-                                       </svg>
-                                       <h2 class="counter">
-                                        <span data-target="19">0</span>%
-                                       </h2>
-                                    </div>
-                                </div>
-                                <div class="sk-title">
-                                    Web Development
-                                </div>
-                            </div>
-
-
-                            <div class="skill">
-                                <div class="outer-circle">
-                                    <div class="inner-circle">
-                                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180px" height="180px">
-                                            <defs>
-                                                <linearGradient id="GradientColor">
-                                                <stop offset="0%" stop-color="#e91e63" />
-                                                <stop offset="100%" stop-color="#673ab7" />
-                                                </linearGradient>
-                                            </defs>
-                                                <circle cx="85" cy="85" r="75" stroke-linecap="round" />
-                                       </svg>
-                                       <h2 class="counter">
-                                        <span data-target="56">0</span>%
-                                       </h2>
-                                    </div>
-                                </div>
-                                <div class="sk-title">
-                                    App Development
-                                </div>
-                            </div>
-
-
-
-                            <div class="skill">
-                                <div class="outer-circle">
-                                    <div class="inner-circle">
-                                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="180px" height="180px">
-                                            <defs>
-                                                <linearGradient id="GradientColor">
-                                                <stop offset="0%" stop-color="#e91e63" />
-                                                <stop offset="100%" stop-color="#673ab7" />
-                                                </linearGradient>
-                                            </defs>
-                                                <circle cx="85" cy="85" r="75" stroke-linecap="round" />
-                                       </svg>
-                                       <h2 class="counter">
-                                        <span data-target="56">0</span>%
-                                       </h2>
-                                    </div>
-                                </div>
-                                <div class="sk-title">
-                                    Web Design
-                                </div>
-                            </div>
-
-
-
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>Copyright © 2024 by <span>Pala Babu Coder</span> || All Right Reservd.</p>
-    </footer>
-
-    <div id="progress">
-        <span id="progress-value">
-            <i class='bx bxs-chevrons-up' ></i>
-        </span>
+<div class="bg"><div class="grid"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<nav>
+  <a href="#home" class="active">Home</a>
+  <a href="#work">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact" class="cta">Hire me</a>
+</nav>
+
+<section id="home">
+  <div class="pill"><span class="dot"></span> Open to Java backend roles · Chennai · Hyderabad · Bengaluru · Pune · Noida</div>
+  <h1>Hi, I'm <span class="grad">Rakesh Kumar Pala</span></h1>
+  <div class="role">I build <b id="typed"></b><span class="caret"></span></div>
+  <p class="lead">Java backend developer with about 3 years of experience shipping Spring Boot REST APIs and microservices for fintech, government and e-commerce platforms. I care about APIs that stay up, payments that never double-charge, and bugs that get fixed at the root.</p>
+  <div class="btns">
+    <a class="btn primary" href="Rakesh_Kumar_Pala_Resume.pdf" download>Download resume</a>
+    <a class="btn" href="#work">See my work</a>
+    <a class="btn" href="https://github.com/rakeshpala" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n grad"><span class="count" data-to="12">0</span> crore</div><div class="l">requests a month on the Indane WhatsApp bot backend</div></div>
+    <div class="stat"><div class="n grad"><span class="count" data-to="10">0</span></div><div class="l">customer use cases built end to end</div></div>
+    <div class="stat"><div class="n grad"><span class="count" data-to="95">0</span>%</div><div class="l">faster document retrieval after the S3 move</div></div>
+    <div class="stat"><div class="n grad"><span class="count" data-to="99.9" data-dec="1">0</span>%</div><div class="l">uptime kept on a production loan application</div></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="eyebrow rv">// selected work</div>
+  <h2 class="rv">Systems I've <span class="grad">built and run</span></h2>
+  <div class="projects">
+    <div class="card feature rv">
+      <h3>IOCL Indane WhatsApp Bot</h3>
+      <div class="sub">Indian Oil Corporation Limited · built at Twixor</div>
+      <p>Backend developer for the WhatsApp bot customers use to book Indane LPG refills. I worked on a high-volume Spring Boot application handling about 12 crore (120 million) requests a month, focused on scalability, reliability and API performance.</p>
+      <ul>
+        <li>Built 10 use cases end to end as REST APIs: booking, refill, booking status, payment, Chhotu and Munna 5 kg cylinders, Suraksha hose purchase, Family Connect and cylinder leakage reporting.</li>
+        <li>Integrated the BillDesk payment gateway with JWE encryption and JWS signing, and solved a key-length limit for HS512 with manual JWS compact serialization.</li>
+        <li>Wrote Spring Scheduler jobs for automated API calls and data sync, and added request logging that made production issues easy to trace.</li>
+      </ul>
+      <div class="tags"><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">BillDesk · JWE + JWS</span><span class="tag">Apache HttpClient</span><span class="tag">Spring Scheduler</span><span class="tag">SLF4J</span></div>
     </div>
 
-    <!-- scroll reveal  -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <!-- Swiper JS -->
-     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-    <!-- mixitup cdn js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mixitup/3.3.1/mixitup.min.js"></script>
-    <script src="script.js"></script>
+    <div class="card rv">
+      <h3>Kirana Dashboard &amp; Delivery Platform</h3>
+      <div class="sub">WhatsApp-native merchant ordering and delivery</div>
+      <p>A multi-module Spring Boot platform for group ordering and delivery over WhatsApp. I unified two delivery partners with different auth and payloads behind one internal API, and built idempotent webhook processing for real-time order updates.</p>
+      <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Webhooks</span><span class="tag">@Async</span><span class="tag">WhatsApp Business API</span><span class="tag">Google Routes API</span></div>
+    </div>
+
+    <div class="card rv">
+      <h3>Consumer Durable Loan App (SF+)</h3>
+      <div class="sub">Cholamandalam Investment and Finance · NBFC lending</div>
+      <p>Built and maintained loan-app REST APIs. Moved user documents to secure S3 storage (95% faster retrieval), added CloudWatch logging over 3 million logs a month, and tuned queries for a 15% performance gain.</p>
+      <div class="tags"><span class="tag">Spring Data</span><span class="tag">Hibernate</span><span class="tag">MongoDB</span><span class="tag">AWS S3 · CloudWatch</span><span class="tag">Jenkins</span></div>
+    </div>
+
+    <div class="card rv">
+      <h3>CRIS RailMadad</h3>
+      <div class="sub">Indian Railways grievance redressal</div>
+      <p>Spring Boot microservices for complaint registration, tracking, escalation and resolution, serving users across India under high concurrent load, with optimized SQL and data models for faster responses.</p>
+      <div class="tags"><span class="tag">Microservices</span><span class="tag">SQL tuning</span><span class="tag">Jira · Agile</span></div>
+    </div>
+
+    <div class="card rv">
+      <h3>Sugam Jan Aushadhi</h3>
+      <div class="sub">BPPI · government platform for affordable medicines</div>
+      <p>REST APIs for medicine search, store details and availability over large datasets, with carefully designed schemas and indexes and secure handling of sensitive data.</p>
+      <div class="tags"><span class="tag">REST APIs</span><span class="tag">SQL schema design</span><span class="tag">Code reviews</span></div>
+    </div>
+  </div>
+
+  <div class="rv" style="margin-top:34px">
+    <div class="code">
+      <div class="bar"><i></i><i></i><i></i><span>WebhookHandler.java — the idea behind safe payment callbacks</span></div>
+<pre><span class="cm">// Process each gateway callback exactly once, even if it is delivered twice</span>
+<span class="k">@Async</span> <span class="k">@Transactional</span>
+<span class="k">public void</span> <span class="f">handle</span>(WebhookEvent event) {
+    <span class="k">if</span> (processedEvents.<span class="f">exists</span>(event.<span class="f">getId</span>())) <span class="k">return</span>;   <span class="cm">// idempotency check</span>
+    orderService.<span class="f">updateStatus</span>(event.<span class="f">getOrderId</span>(), event.<span class="f">getStatus</span>());
+    processedEvents.<span class="f">save</span>(event.<span class="f">getId</span>());
+    notifier.<span class="f">sendWhatsApp</span>(event.<span class="f">getCustomer</span>(), <span class="s">"Your order status was updated"</span>);
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="eyebrow rv">// experience</div>
+  <h2 class="rv">Where I've <span class="grad">worked</span></h2>
+  <div class="timeline">
+    <div class="item rv">
+      <div class="when">Aug 2025 – Present</div>
+      <h3>Java Backend Developer</h3>
+      <div class="co">Twixor · Chennai</div>
+      <ul>
+        <li>Backend for Indian Oil's Indane WhatsApp bot (about 12 crore requests a month), CRIS RailMadad, Sugam Jan Aushadhi and the Kirana ordering platform.</li>
+        <li>Designed backward-compatible API versions and schema changes that did not break existing clients.</li>
+        <li>Fixed production issues through log analysis and wrote the API and integration documentation.</li>
+      </ul>
+    </div>
+    <div class="item rv">
+      <div class="when">Feb 2024 – Aug 2025</div>
+      <h3>Java Backend Developer</h3>
+      <div class="co">Cholamandalam Investment and Finance Company · NBFC lending</div>
+      <ul>
+        <li>Built and maintained the Consumer Durable Loan App APIs with Spring Boot, Hibernate and MongoDB.</li>
+        <li>Kept the loan application at 99.9% uptime in production support, resolving incidents within SLA and writing runbooks for the team.</li>
+      </ul>
+    </div>
+    <div class="item rv">
+      <div class="when">9-month course</div>
+      <h3>Java Full Stack Developer Course</h3>
+      <div class="co">Besant Technologies</div>
+      <ul><li>Java, Spring Boot, SQL, React, HTML, CSS, JavaScript and Azure.</li></ul>
+    </div>
+    <div class="item rv">
+      <div class="when">Apr 2020 – May 2023</div>
+      <h3>Bachelor of Science (Chemistry)</h3>
+      <div class="co">Berhampur University</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="eyebrow rv">// toolbox</div>
+  <h2 class="rv">What I <span class="grad">work with</span></h2>
+  <div class="skillgrid">
+    <div class="card rv"><h3>languages</h3><div class="tags" style="margin-top:0"><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML / CSS</span><span class="tag">React</span></div></div>
+    <div class="card rv"><h3>backend</h3><div class="tags" style="margin-top:0"><span class="tag">Spring Boot</span><span class="tag">Spring Data / Hibernate</span><span class="tag">Spring Scheduler</span><span class="tag">REST APIs</span><span class="tag">Microservices</span></div></div>
+    <div class="card rv"><h3>data</h3><div class="tags" style="margin-top:0"><span class="tag">SQL</span><span class="tag">MongoDB</span><span class="tag">Firebase</span></div></div>
+    <div class="card rv"><h3>payments &amp; integrations</h3><div class="tags" style="margin-top:0"><span class="tag">BillDesk (JWE + JWS)</span><span class="tag">Webhooks</span><span class="tag">WhatsApp Business API</span><span class="tag">Google Routes API</span></div></div>
+    <div class="card rv"><h3>cloud &amp; devops</h3><div class="tags" style="margin-top:0"><span class="tag">AWS S3 · CloudWatch</span><span class="tag">Azure</span><span class="tag">Kafka</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">Git</span></div></div>
+    <div class="card rv"><h3>quality</h3><div class="tags" style="margin-top:0"><span class="tag">Unit &amp; integration tests</span><span class="tag">TDD</span><span class="tag">JMeter</span><span class="tag">Agile / Scrum</span><span class="tag">Root cause analysis</span></div></div>
+  </div>
+  <div class="links rv" style="margin-top:28px;justify-content:flex-start">
+    <a class="btn" href="https://leetcode.com/u/Rakesh_kumar_pala/" target="_blank" rel="noopener">LeetCode profile</a>
+    <a class="btn" href="https://www.hackerrank.com/certificates/ba772d9fd2e9" target="_blank" rel="noopener">HackerRank certificate</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact rv">
+    <div class="eyebrow">// let's talk</div>
+    <h2>Looking for a <span class="grad">Java backend</span> engineer?</h2>
+    <p>I'm open to backend roles at product companies and fintechs. Send me a note and I'll reply quickly.</p>
+    <a class="btn primary" href="mailto:rakeshkumarpalo7575@gmail.com">rakeshkumarpalo7575@gmail.com</a>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/rakesh-kumar-palo-2029762a2" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/rakeshpala" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="Rakesh_Kumar_Pala_Resume.pdf" download>Resume (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Rakesh Kumar Pala · Chennai, India</footer>
+
+<script>
+  // typing effect
+  const words=["scalable Spring Boot APIs","payment integrations","WhatsApp-native backends","microservices that stay up"];
+  let w=0,c=0,del=false;const el=document.getElementById('typed');
+  (function tick(){
+    const word=words[w];
+    el.textContent=word.slice(0,c);
+    if(!del&&c<word.length){c++;setTimeout(tick,70)}
+    else if(!del){del=true;setTimeout(tick,1400)}
+    else if(c>0){c--;setTimeout(tick,35)}
+    else{del=false;w=(w+1)%words.length;setTimeout(tick,300)}
+  })();
+
+  // reveal on scroll + counters
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+  document.querySelectorAll('.count').forEach(n=>{
+    const to=parseFloat(n.dataset.to),dec=parseInt(n.dataset.dec||0);let t0=null;
+    function step(t){if(!t0)t0=t;const p=Math.min((t-t0)/1400,1);n.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  });
+
+  // active nav link
+  const links=[...document.querySelectorAll('nav a:not(.cta)')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll',()=>{let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<200)i=k});links.forEach((a,k)=>a.classList.toggle('active',k===i))});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
